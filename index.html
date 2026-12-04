@@ -23,6 +23,7 @@ h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balan
 button,input{font:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.live{font-weight:600;color:var(--ink);margin-right:6px}.live b{color:var(--grn)}
 </style>
 </head>
 <body>
@@ -429,19 +430,27 @@ function render(title,ins,rule,items,key){
   if(q[0]==='w')return `<li data-i="${i}" style="--d:${Math.min(i,12)}"><div class="p">${esc(q[1]).replace('___',`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}">`)}</div><div class="fb"></div></li>`;
   const long=q[2].some(o=>o.length>28);
   return `<li data-i="${i}" style="--d:${Math.min(i,12)}"><div class="p">${esc(q[1])}</div><div class="ch ${long?'col':''}">${shuffle(q[2].map((o,k)=>[o,k])).map(([o,k],j)=>`<button data-k="${k}"><span class="L">${String.fromCharCode(97+j)}</span> ${esc(o)}</button>`).join('')}</div><div class="fb"></div></li>`}).join('')}</ol>
- <div class="bar"><button class="btn go" id="chk">Check my answers</button><button class="btn ghost" id="rst">Start again</button><span class="score" id="sc"></span><div class="msg" id="mg"></div></div></div>`;
+ <div class="bar"><span class="live" id="lv"></span><button class="btn go" id="chk">Finish &amp; show score</button><button class="btn ghost" id="rst">Start again</button><span class="score" id="sc"></span><div class="msg" id="mg"></div></div></div>`;
+ live();
 }
 
+function grade(li){
+ const q=cur.items[+li.dataset.i],fb=li.querySelector('.fb');let ok=false,right;
+ if(q[0]==='w'){const v=norm(li.querySelector('input').value);ok=v!==''&&q[2].some(a=>norm(a)===v);right=q[2][0];li.querySelector('input').readOnly=true}
+ else{const sel=li.querySelector('.ch .sel');ok=!!sel&&+sel.dataset.k===q[3];right=q[2][q[3]];
+  li.querySelectorAll('.ch button').forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')})}
+ li.classList.add(ok?'ok':'no');
+ fb.innerHTML=(ok?'<strong>✓ Correct!</strong> ':`<strong>✗ Wrong — the answer is: ${esc(right)}.</strong> `)+esc(q[q[0]==='w'?3:4]);
+ return ok;
+}
+function live(){
+ const all=cur.items.length,done=document.querySelectorAll('ol.items>li.ok,ol.items>li.no').length,ok=document.querySelectorAll('ol.items>li.ok').length;
+ const lv=$('#lv');if(lv)lv.innerHTML=`<b>${ok}</b> correct · ${done} / ${all} answered`;
+ if(done===all&&!$('#chk').disabled)setTimeout(check,350);
+}
 function check(){
- let n=0;
- document.querySelectorAll('ol.items>li').forEach(li=>{
-  const q=cur.items[+li.dataset.i],fb=li.querySelector('.fb');let ok=false,right;
-  if(q[0]==='w'){const v=norm(li.querySelector('input').value);ok=v!==''&&q[2].some(a=>norm(a)===v);right=q[2][0];li.querySelector('input').readOnly=true}
-  else{const sel=li.querySelector('.ch .sel');ok=sel&&+sel.dataset.k===q[3];right=q[2][q[3]];
-   li.querySelectorAll('.ch button').forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')})}
-  li.classList.add(ok?'ok':'no');if(ok)n++;
-  fb.innerHTML=(ok?'<strong>Correct.</strong> ':`<strong>Answer: ${esc(right)}.</strong> `)+esc(q[q[0]==='w'?3:4]);
- });
+ document.querySelectorAll('ol.items>li').forEach(li=>{if(!li.classList.contains('ok')&&!li.classList.contains('no'))grade(li)});
+ const n=document.querySelectorAll('ol.items>li.ok').length;
  const all=cur.items.length;
  const sc=$('#sc');let c0=0;sc.classList.remove('show');void sc.offsetWidth;sc.classList.add('show');
  const tick=()=>{sc.textContent=c0+' / '+all;if(c0<n){c0++;setTimeout(tick,40)}};tick();
@@ -451,7 +460,7 @@ function check(){
   document.body.appendChild(cf);setTimeout(()=>cf.remove(),3000)}
  document.querySelector('ol.items>li.no')?.scrollIntoView({behavior:'smooth',block:'center'});
  $('#mg').textContent=n===all?'Perfect! Move on to the next exercise.':n/all>=.7?'Good work. Read the red explanations, then try again.':'Open the rule above, read the explanations, and start again.';
- $('#chk').disabled=true;$('#chk').style.opacity=.5;
+ $('#chk').disabled=true;$('#chk').style.opacity=.5;live();
  const old=store.get(cur.key);if(old==null||n>old)store.set(cur.key,n);
  if(cur.u)side(cur.u);
 }
@@ -467,7 +476,7 @@ function openExam(){
  $('#hk').textContent='Final exam';$('#ht').textContent='Units 9–12 mixed test';$('#hp').textContent='52 questions: 13 from each unit, covering every grammar point. Every time you start again you get a new mix.';
  const b=store.get('exam');$('#ring').innerHTML=ringHTML(b||0,52,'your best score');
  $('#side').innerHTML=[9,10,11,12].map(u=>`<button data-go="${u}"><span class="n">${u}</span>Practise Unit ${u}<span class="s">${total(u)} q</span></button>`).join('');
- render('Final exam — Units 9 to 12','Answer all 52 questions, then press “Check my answers”.',null,examSet(),'exam');
+ render('Final exam — Units 9 to 12','Each answer is corrected as soon as you choose it. Your score appears at the end.',null,examSet(),'exam');
 }
 function route(){
  const h=location.hash.slice(1)||'u9';
@@ -475,13 +484,13 @@ function route(){
  {const t=$('#tabs'),o=t.querySelector('.on');if(o){const L=o.offsetLeft-t.offsetLeft,Rr=L+o.offsetWidth;if(L<t.scrollLeft)t.scrollLeft=L-6;else if(Rr>t.scrollLeft+t.clientWidth)t.scrollLeft=Rr-t.clientWidth+6}}
  if(h==='exam'){openExam();return}
  const u=+h.replace('u','')||9,d=D[u]||D[9];
- $('#hk').textContent='Unit '+u+' · '+total(u)+' questions';$('#ht').textContent=d.t;$('#hp').textContent=d.d+'. The full unit test opens first. Every question is multiple choice. Pick an exercise, answer every question, then check.';
+ $('#hk').textContent='Unit '+u+' · '+total(u)+' questions';$('#ht').textContent=d.t;$('#hp').textContent=d.d+'. The full unit test opens first. Every question is multiple choice. Pick an exercise — every answer is corrected as soon as you choose it.';
  openSet(u,'test');
 }
 document.addEventListener('click',e=>{
  const s=e.target.closest('#side button[data-s]');if(s){openSet(cur.u,s.dataset.s==='test'?'test':+s.dataset.s);$('#sheet').scrollIntoView({behavior:'smooth',block:'start'});return}
  const g=e.target.closest('#side button[data-go]');if(g){location.hash='u'+g.dataset.go;return}
- const c=e.target.closest('.ch button');if(c&&!c.disabled){c.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));c.classList.add('sel');return}
+ const c=e.target.closest('.ch button');if(c&&!c.disabled){c.classList.add('sel');grade(c.closest('li'));live();return}
  if(e.target.id==='chk'){check();return}
  if(e.target.id==='rst'){cur.s==='exam'?openExam():openSet(cur.u,cur.s);return}
  if(e.target.id==='rb'){$('#rx').classList.toggle('show');e.target.textContent=$('#rx').classList.contains('show')?'Hide the rule':'Show the rule'}
