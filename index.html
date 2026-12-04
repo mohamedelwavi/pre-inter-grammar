@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Practice 9–12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm exam-practice room — clear tasks, instant fair feedback, never crowded.
+   IDEA: a printed worksheet brought to life: numbered items, gaps you fill, a teacher's red/green marking.
+   PICTURE: the worksheet itself, with a live score ring and per-exercise progress list.
+   COLOUR and TYPE: deep ink header, electric blue for actions, green/red marking, amber for hints. Outfit titles, Nunito Sans body.
+   LAYOUT: unit tabs; exercise list beside the worksheet on wide screens, stacked on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#0d1220);--card:light-dark(#fff,#161d30);--ink:light-dark(#121a2c,#e8ecf6);--soft:light-dark(#5b6478,#9aa3b8);--line:light-dark(#e1e6f0,#28324b);
+--blue:light-dark(#2457e6,#6f95ff);--blueL:light-dark(#e8efff,#1c2848);--grn:light-dark(#11865a,#4fd19a);--grnL:light-dark(#e3f6ee,#14302a);
+--red:light-dark(#d23b3b,#ff7b7b);--redL:light-dark(#fdeaea,#3a1d24);--amb:light-dark(#b86e00,#ffbe4d);--ambL:light-dark(#fff4dc,#35290f);--hero:#121a2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:800 20px Outfit,sans-serif;margin-right:auto}.brand span{color:#8fb0ff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{color:#cfd8ee;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;font-size:15px}
+.tabs a.on{background:#fff;color:#121a2c}.tabs a.ex{background:#ffbe4d;color:#1b1300}.tabs a.ex.on{background:#fff;color:#121a2c}
+.hero{background:var(--hero);color:#fff;padding:clamp(26px,4vw,48px) max(5vw,16px) 84px}
+.hero .in{max-width:1180px;margin:auto;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero .k{font:800 15px Outfit,sans-serif;color:#8fb0ff}
+.hero h1{font-size:clamp(32px,4.6vw,50px);margin-top:6px}
+.hero p{color:#c6cfe4;margin:10px 0 0;max-width:60ch}
+.ring{display:flex;align-items:center;gap:16px;background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:14px 20px}
+.ring svg{width:84px;height:84px;flex:none}
+.ring b{font:800 26px Outfit,sans-serif;display:block}.ring span{color:#c6cfe4;font-size:14px}
+</style>
+<header class="top">
+  <div class="brand">Practice <span>9–12</span></div>
+  <nav class="tabs" id="tabs"><a href="#u9">Unit 9</a><a href="#u10">Unit 10</a><a href="#u11">Unit 11</a><a href="#u12">Unit 12</a><a href="#exam" class="ex">Final exam</a></nav>
+</header>
+<section class="hero"><div class="in"><div><div class="k" id="hk"></div><h1 id="ht"></h1><p id="hp"></p></div><div class="ring" id="ring"></div></div></section>
+
+<style>
+.wrap{max-width:1180px;margin:-56px auto 0;padding:0 max(4vw,14px) 60px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;position:sticky;top:calc(var(--th,64px) + 14px);z-index:15}
+#sheet{scroll-margin-top:calc(var(--th,64px) + 16px)}
+.side button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;border:0;background:none;color:var(--ink);padding:11px 12px;border-radius:12px;min-height:44px;font-weight:700;font-size:15.5px}
+.side button:hover{background:var(--blueL)}
+.side button.on{background:var(--blue);color:#fff}
+.side .n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--blueL);color:var(--blue);display:grid;place-items:center;font:800 13px Outfit,sans-serif}
+.side button.on .n{background:#ffffff30;color:#fff}
+.side .s{margin-left:auto;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--soft);flex:none}
+.side .s.g{background:var(--grnL);color:var(--grn)}.side .s.m{background:var(--ambL);color:var(--amb)}
+.side button.on .s{background:#ffffff30;color:#fff}
+.side hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}
+.side{top:var(--th,60px);display:flex;overflow-x:auto;gap:6px;padding:8px max(4vw,14px);margin:0 calc(-1*max(4vw,14px));border-radius:0;border-width:0 0 1px;box-shadow:0 8px 18px -14px #0b1530;scrollbar-width:none;scroll-behavior:smooth}
+.side::-webkit-scrollbar{display:none}
+.side button{width:auto;flex:none;white-space:nowrap;min-height:40px;padding:8px 12px;font-size:14.5px}.side hr{display:none}
+#sheet{scroll-margin-top:calc(var(--th,60px) + 72px)}}
+@media(max-width:600px){.top{flex-wrap:nowrap;padding:8px 12px;gap:8px}.brand{font-size:17px;flex:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:none;padding:8px 12px;font-size:14px;min-height:40px}}
+</style>
+<main class="wrap"><nav class="side" id="side"></nav><div id="sheet"></div></main>
+
+<style>
+.ws{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 14px 34px -26px #0b1530}
+.ws h2{font-size:clamp(24px,3vw,30px)}
+.ins{color:var(--soft);margin:6px 0 14px;font-weight:600}
+.rule{border:0;background:var(--ambL);color:var(--amb);border-radius:12px;padding:9px 14px;font-weight:800;min-height:44px}
+.rbox{display:none;background:var(--ambL);border-left:5px solid var(--amb);border-radius:12px;padding:12px 16px;margin-top:10px;color:var(--ink)}
+.rbox.show{display:block}.rbox b{color:var(--amb)}
+ol.items{list-style:none;padding:0;margin:18px 0 0;counter-reset:i}
+ol.items>li{counter-increment:i;padding:14px 0 14px 44px;border-top:1px solid var(--line);position:relative}
+ol.items>li::before{content:counter(i);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:800 13px Outfit,sans-serif}
+li.ok::before{background:var(--grn)}li.no::before{background:var(--red)}
+.p{font-size:18px;line-height:1.9}
+.p input{border:0;border-bottom:2px solid var(--blue);background:var(--blueL);color:var(--ink);border-radius:8px 8px 0 0;padding:4px 8px;font-size:16px;font-weight:700;width:min(230px,100%)}
+li.ok input{border-color:var(--grn);background:var(--grnL);color:var(--grn)}li.no input{border-color:var(--red);background:var(--redL);color:var(--red)}
+.hint{color:var(--soft);font-size:15px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 15px;min-height:44px;font-weight:700;text-align:left}
+.ch button:hover{border-color:var(--blue)}
+.ch button.sel{border-color:var(--blue);background:var(--blueL)}
+.ch button.right{border-color:var(--grn);background:var(--grnL);color:var(--grn)}
+.ch button.wrong{border-color:var(--red);background:var(--redL);color:var(--red)}
+.ch.col{flex-direction:column}
+.ch .L{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--line);font:800 13px Outfit,sans-serif;margin-right:6px}
+.fb{display:none;margin-top:8px;font-size:15.5px;border-radius:10px;padding:8px 12px}
+li.ok .fb{display:block;background:var(--grnL)}li.no .fb{display:block;background:var(--redL)}
+.fb strong{color:var(--grn)}li.no .fb strong{color:var(--red)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:18px;border-top:2px solid var(--line)}
+.btn{border:0;border-radius:14px;padding:12px 22px;min-height:46px;font-weight:800}
+.go{background:var(--blue);color:#fff}.ghost{background:var(--line);color:var(--ink)}
+.score{margin-left:auto;font:800 22px Outfit,sans-serif}
+.msg{width:100%;font-weight:700;color:var(--soft)}
+
+/* ---------- motion ---------- */
+.side button.glow{background:linear-gradient(110deg,#ffbe4d,#ff8a3d,#ffbe4d);background-size:220% 100%;color:#1b1300;animation:glow 2.4s ease-in-out infinite,sheen 4s linear infinite}
+.side button.glow .n{background:#ffffff70;color:#1b1300}.side button.glow .s{background:#ffffff70;color:#1b1300}
+.side button.glow.on{outline:3px solid #fff;outline-offset:-3px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffb02e00,0 0 14px 2px #ffb02e55}50%{box-shadow:0 0 0 4px #ffb02e33,0 0 26px 8px #ffb02e99}}
+@keyframes sheen{to{background-position:-220% 0}}
+.tabs a.ex{animation:glow 2.4s ease-in-out infinite}
+.hero .in>div:first-child{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.ring{animation:rise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ws{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+ol.items>li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*45ms)}
+.ring svg circle:nth-child(2){transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ch button{transition:transform .12s,border-color .15s,background .15s}
+.ch button:active{transform:scale(.96)}
+.ch button.sel{animation:pick .25s ease}
+@keyframes pick{50%{transform:scale(1.05)}}
+.ch button.right{animation:pop .45s ease}
+.ch button.wrong{animation:shake .4s ease}
+@keyframes pop{40%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+li.ok::before,li.no::before{animation:pop .45s ease}
+li.ok .fb,li.no .fb{animation:rise .35s ease both}
+.btn{transition:transform .15s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px #2457e6}
+.btn.go{background:linear-gradient(110deg,#2457e6,#4f7dff,#2457e6);background-size:220% 100%;animation:sheen 3.5s linear infinite}
+.score{display:inline-block}.score.show{animation:pop .6s ease}
+.side button{transition:background .2s,transform .15s}.side button:hover{transform:translateX(3px)}
+@media(max-width:860px){.side button:hover{transform:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+</style>
+
+<script>
+{
+/* item formats:  ['w', 'sentence with ___', ['answer','alt'], 'why']   — write the answer
+                  ['c', 'question', ['opt a','opt b',...], index, 'why'] — choose            */
+const D={
+9:{t:"Time for a story",d:"Past Perfect · narrative tenses · conjunctions · so / such · -ed / -ing",sets:[
+{t:"Past Perfect: form",ins:"Choose the correct Past Perfect form (had + past participle).",r:"<b>had + past participle</b> for all persons. Negative: <b>hadn't</b>. Question: <b>Had</b> she left? Irregular: go→gone, eat→eaten, see→seen, write→written, forget→forgotten, fly→flown.",q:[
+['c',"When I arrived, the film ___ (already / start).",["had already started","already started","has already started","had already start"],0,"The film started first → had + already + started."],
+['c',"She was nervous because she ___ (never / fly) before.",["had never flown","had never flew","never flew","has never flown"],0,"fly → flown."],
+['c',"We weren't hungry because we ___ (eat) a big lunch.",["had eaten","had ate","ate","have eaten"],0,"eat → eaten."],
+['c',"I didn't recognize him. He ___ (change) a lot.",["had changed","has changed","changed","had change"],0,"Regular verb: changed."],
+['c',"By the time we got there, everyone ___ (go) home.",["had gone","had went","went","has gone"],0,"go → gone."],
+['c',"He couldn't pay because he ___ (lose) his wallet.",["had lost","lost","had lose","has lost"],0,"lose → lost."],
+['c',"I ___ (not / see) the film before, so I watched it.",["had not seen","didn't see","hadn't saw","haven't seen"],0,"Negative: hadn't + past participle."],
+['c',"___ you finished your homework before dinner? (Past Perfect question)",["had","Did","Has","Was"],0,"Question: Had + subject + past participle."],
+['c',"She was upset because she ___ (forget) her friend's birthday.",["had forgotten","had forget","forgot","had forgot"],0,"forget → forgotten."],
+['c',"They were tired because they ___ (walk) twenty kilometres.",["had walked","walked","have walked","were walking"],0,"Regular: walked."]]},
+{t:"Past Simple or Past Perfect?",ins:"Choose the correct form.",r:"The action that happened <b>first</b> → Past Perfect. The later action → Past Simple. Events told in order → only Past Simple.",q:[
+['c',"When we reached the station, the train ___ . We had to wait an hour for the next one.",["left","had left"],1,"It left before we arrived → had left."],
+['c',"I ___ the door, turned on the light and sat down.",["opened","had opened"],0,"Events in order → Past Simple."],
+['c',"She ___ Paris before, so she knew the city well.",["visited","had visited"],1,"Earlier experience → had visited."],
+['c',"When the police arrived, the thief ___ away.",["already ran","had already run"],1,"He ran before the police arrived."],
+['c',"After he ___ breakfast, he went to work.",["had had","has had"],0,"Past Perfect of have = had had."],
+['c',"I ___ my keys, so I couldn't get in.",["lost","had lost"],1,"Losing the keys happened first and explains the result."],
+['c',"Yesterday I ___ up at 7 and went to school.",["got","had got"],0,"Simple sequence → Past Simple."],
+['c',"The film ___ when we got to the cinema, so we missed the start.",["had started","started"],0,"We missed the start → it started earlier."],
+['c',"We ___ dinner when my brother called. (we were in the middle)",["had","were having"],1,"In progress → Past Continuous."],
+['c',"I ___ never ___ snow until I went to Canada.",["have / seen","had / seen"],1,"Before a past moment → had seen."]]},
+{t:"Narrative tenses in a story",ins:"Complete the story: Past Simple, Past Continuous or Past Perfect?",r:"<b>Past Simple</b> = main events. <b>Past Continuous</b> = background / long action. <b>Past Perfect</b> = something that happened earlier.",q:[
+['c',"It was a cold night. The wind ___ (blow) and the streets were empty.",["was blowing","blew","had blown","is blowing"],0,"Background → Past Continuous."],
+['c',"Ali ___ (drive) home from work at about 10 p.m.",["was driving","drove","had driven","has driven"],0,"Long action in progress."],
+['c',"Suddenly his phone ___ (ring).",["rang","was ringing","had rung","rings"],0,"A short event → Past Simple."],
+['c',"It was his sister. She ___ (just / hear) some bad news.",["had just heard","just heard","was just hearing","has just heard"],0,"It happened before the call."],
+['c',"Their grandmother ___ (fall) at home that afternoon.",["had fallen","fell","was falling","has fallen"],0,"Earlier than the call → Past Perfect."],
+['c',"Ali ___ (turn) the car around immediately.",["turned","was turning","had turned","turns"],0,"Main event."],
+['c',"When he arrived at the hospital, the doctors ___ (already / examine) her.",["had already examined","already examined","were already examining","have already examined"],0,"Before he arrived."],
+['c',"While he ___ (wait) outside, a nurse came to speak to him.",["was waiting","waited","had waited","is waiting"],0,"Long action interrupted."],
+['c',"She ___ (tell) him that his grandmother was fine.",["told","was telling","had told","tells"],0,"Main event."],
+['c',"Ali ___ (feel) much better and drove home.",["felt","was feeling","had felt","feels"],0,"Main event."]]},
+{t:"Conjunctions",ins:"Choose the best conjunction.",r:"Time: <b>when, while, as soon as, after, before, until, by the time</b>. Reason: <b>because</b>. Result: <b>so</b>. Contrast: <b>but, although</b>. Never <i>although … but</i>.",q:[
+['c',"___ it was raining, we played football.",["Because","Although","So"],1,"Two opposite ideas → Although."],
+['c',"I was hungry, ___ I made a sandwich.",["because","so","while"],1,"Result → so."],
+['c',"___ I was cooking, the lights went out.",["While","Until","After"],0,"During a long action → While."],
+['c',"___ she heard the news, she called her mother.",["As soon as","Although","Until"],0,"Immediately after → As soon as."],
+['c',"I had never flown ___ I went to Turkey last year.",["while","until","so"],1,"Up to that time → until."],
+['c',"___ the police arrived, the thieves had escaped.",["By the time","While","Because"],0,"Before that moment → By the time."],
+['c',"He stayed at home ___ he was ill.",["so","but","because"],2,"Reason → because."],
+['c',"She studied hard, ___ she failed the exam.",["so","but","because"],1,"Contrast in the middle → but."],
+['c',"Lock the door ___ you go out.",["before","until","while"],0,"Earlier than going out → before."],
+['c',"Which sentence is correct?",["Although it was cold, but we went out.","Although it was cold, we went out.","Although it was cold, so we went out."],1,"Although never goes with but/so."]]},
+{t:"Join the sentences",ins:"Choose the best way to join the two sentences with the Past Perfect.",r:"1) Find the action that happened <b>first</b>. 2) Put it in the <b>Past Perfect</b>. 3) Add the conjunction.",q:[
+['c',"She finished her homework. / She went out. (AFTER)",["After she went out, she had finished her homework.","After she had finished her homework, she went out."],1,"Finishing came first."],
+['c',"I arrived at the station. / The train left. (WHEN) — the train left first",["When I arrived at the station, the train had left.","When I had arrived at the station, the train left."],0,"The train leaving was first."],
+['c',"He lost his job. / He moved back home. (BECAUSE)",["He moved back home because he had lost his job.","He had moved back home because he lost his job."],0,"Losing the job came first."],
+['c',"I got home. / I realized I lost my keys. (AS SOON AS)",["As soon as I got home, I realized I had lost my keys.","As soon as I had got home, I realized I lost my keys."],0,"Losing the keys happened before realizing."],
+['c',"She studied hard. / She failed the exam. (ALTHOUGH)",["Although she had studied hard, she failed the exam.","Although she failed the exam, she had studied hard but."],0,"Contrast + studying came first."],
+['c',"They never saw snow. / They went to Canada. (BEFORE)",["They had never seen snow before they went to Canada.","They never saw snow before they had gone to Canada."],0,"Never seen = earlier."],
+['c',"We ate before. / We didn't eat at the party. (SO)",["We didn't eat at the party, so we had eaten before.","We had eaten before, so we didn't eat at the party."],1,"Result comes after so."],
+['c',"The film started. / We found our seats. (BY THE TIME)",["By the time we found our seats, the film had started.","By the time the film had started, we found our seats."],0,"The film started first."]]},
+{t:"so, such, so many, so much",ins:"Choose so, such, such a / an, so many or so much.",r:"<b>so</b> + adjective · <b>such a</b> + adj + singular noun · <b>such</b> + adj + plural / uncountable · <b>so many</b> + plural · <b>so much</b> + uncountable.",q:[
+['c',"It was ___ hot day that we stayed inside.",["such a","so","such","such an","so many","so much"],0,"a + adjective + singular noun."],
+['c',"The film was ___ boring that I fell asleep.",["so","such","such a","such an","so many","so much"],0,"Adjective only → so."],
+['c',"There were ___ people that we couldn't move.",["so many","so","such","such a","such an","so much"],0,"Plural noun → so many."],
+['c',"I've got ___ homework tonight!",["so much","so","such","such a","such an","so many"],0,"Uncountable → so much."],
+['c',"They are ___ kind people.",["such","so","such a","such an","so many","so much"],0,"Adjective + plural noun → such."],
+['c',"He's ___ interesting man.",["such an","so","such","such a","so many","so much"],0,"an before a vowel sound."],
+['c',"She speaks ___ quickly that nobody understands her.",["so","such","such a","such an","so many","so much"],0,"Adverb → so."],
+['c',"We had ___ good weather on holiday.",["such","so","such a","such an","so many","so much"],0,"weather is uncountable → such."],
+['c',"There was ___ traffic that we arrived late.",["so much","so","such","such a","such an","so many"],0,"traffic is uncountable."],
+['c',"I have ___ friends in Nouakchott.",["so many","so","such","such a","such an","so much"],0,"friends is plural."]]},
+{t:"Feelings: -ed or -ing",ins:"Choose the correct adjective.",r:"<b>-ed</b> = how a person feels (I'm bored). <b>-ing</b> = what causes the feeling (It's boring).",q:[
+['c',"The lesson was so ___ that I nearly fell asleep.",["bored","boring"],1,"The lesson causes the feeling."],
+['c',"I was really ___ by the view.",["amazed","amazing"],0,"How the person feels."],
+['c',"It was an ___ journey — twelve hours by bus!",["exhausted","exhausting"],1,"The journey causes it."],
+['c',"She was ___ of the big dog.",["frightened","frightening"],0,"Her feeling."],
+['c',"We were ___ with the hotel. It was dirty.",["disappointed","disappointing"],0,"Their feeling."],
+['c',"The news was very ___ .",["shocked","shocking"],1,"The news causes it."],
+['c',"My parents were ___ of me when I passed.",["proud","proudly"],0,"proud of = feeling."],
+['c',"He felt ___ after he lied to his friend.",["ashamed","homesick"],0,"Feeling bad about your behaviour = ashamed."]]}
+]},
+10:{t:"Our interactive world",d:"The passive in all tenses · active → passive · questions · words that go together",sets:[
+{t:"Passive: complete the tense",ins:"Choose the passive form of the verb in brackets.",r:"<b>be + past participle</b>. is/are + p.p. (present) · was/were + p.p. (past) · is being + p.p. (continuous) · has been + p.p. (present perfect) · will be + p.p. (future).",q:[
+['c',"English ___ (speak) all over the world.",["is spoken","speaks","is speaking","was spoke"],0,"Present Simple passive."],
+['c',"The bridge ___ (build) in 1990.",["was built","has been built","built","is built"],0,"Past Simple (1990)."],
+['c',"My bike ___ (steal)! I can't find it anywhere.",["has been stolen","has stolen","was stole","is stealing"],0,"Result now → Present Perfect."],
+['c',"A new school ___ (build) in our area right now.",["is being built","is building","was built","has built"],0,"Right now → continuous passive."],
+['c',"The results ___ (announce) next week.",["will be announced","will announce","are announced","will announced"],0,"Future → will be."],
+['c',"Coffee ___ (grow) in Brazil.",["is grown","grows","is growing","was grown"],0,"A general fact."],
+['c',"The Mona Lisa ___ (paint) by Leonardo.",["was painted","painted","has painted","is painting"],0,"Past."],
+['c',"Millions of emails ___ (send) every day.",["are sent","send","are sending","is sent"],0,"Plural + every day → are sent."],
+['c',"The thief ___ (catch) yesterday.",["was caught","caught","was catched","has caught"],0,"catch → caught."],
+['c',"Smartphones ___ (sell) since 2007.",["have been sold","have sold","were sold","are sold"],0,"since → Present Perfect."]]},
+{t:"Active or passive?",ins:"Choose the correct form.",r:"Ask: does the subject <b>do</b> the action (active) or <b>receive</b> it (passive)?",q:[
+['c',"The telephone ___ in 1876.",["invented","was invented"],1,"A phone can't invent → passive."],
+['c',"Alexander Bell ___ the telephone.",["invented","was invented"],0,"Bell did the action → active."],
+['c',"Since then, phones ___ a lot.",["have changed","have been changed"],0,"Phones change by themselves → active."],
+['c',"Today, smartphones ___ by billions of people.",["use","are used"],1,"Smartphones receive the action."],
+['c',"The letters ___ every morning.",["deliver","are delivered"],1,"Letters are delivered."],
+['c',"The engineer who ___ the call worked for Motorola.",["made","was made"],0,"The engineer did it."],
+['c',"The museum ___ since January.",["has closed","has been closed"],1,"Someone closed it → passive."],
+['c',"Many tourists ___ the old town every year.",["visit","are visited"],0,"Tourists do the visiting."]]},
+{t:"Make it passive",ins:"Choose the correct passive sentence.",r:"Object → subject · <b>be</b> in the same tense · past participle · drop <i>people / they / someone</i>.",q:[
+['c',"People grow rice in Asia.",["Rice is grown in Asia.","Rice is grown in Asia by people.","Rice grows in Asia."],0,"Don't write by people."],
+['c',"Somebody stole my bike yesterday.",["My bike stole yesterday.","My bike was stolen yesterday.","My bike has stolen yesterday."],1,"Past Simple → was stolen."],
+['c',"They are repairing the roof.",["The roof is repairing.","The roof is being repaired.","The roof was repaired."],1,"Continuous → is being."],
+['c',"The police have arrested two men.",["Two men have been arrested.","Two men have arrested.","Two men were arrest."],0,"Present Perfect → have been."],
+['c',"They will finish the road next year.",["The road will finished next year.","The road will be finished next year."],1,"will be + p.p."],
+['c',"They don't sell newspapers here.",["Newspapers aren't sold here.","Newspapers don't sold here."],0,"Negative: aren't + p.p."],
+['c',"Shakespeare wrote Hamlet.",["Hamlet was written by Shakespeare.","Hamlet was wrote by Shakespeare."],0,"write → written."],
+['c',"Someone has eaten all the cake!",["All the cake has been eaten!","All the cake has eaten!"],0,"has been + eaten."]]},
+{t:"Passive questions and negatives",ins:"Choose the word that completes the passive question or negative.",r:"Change only <b>be</b>: Were you invited? · Is breakfast served? · Has it been repaired? · It wasn't made here.",q:[
+['c',"Did they invite you? → ___ you invited?",["were","Did","Was","Have"],0,"Past → Were."],
+['c',"Do they serve breakfast here? → ___ breakfast served here?",["is","Does","Are","Was"],0,"Present, singular → Is."],
+['c',"Has anyone fed the cat? → Has the cat ___ fed?",["been","being","be","was"],0,"Present Perfect → has been."],
+['c',"Where did they find the coins? → Where ___ the coins found?",["were","did","was","are"],0,"Plural, past → were."],
+['c',"Who painted this picture? → Who was this picture painted ___ ?",["by","from","with","of"],0,"Who … by?"],
+['c',"They didn't tell us. → We ___ told.",["weren't","didn't","wasn't","aren't"],0,"Negative past → weren't."],
+['c',"When will they change the date? → When will the date ___ changed?",["be","been","being","is"],0,"will be + p.p."],
+['c',"They haven't finished the work. → The work ___ been finished.",["hasn't","haven't","didn't","isn't"],0,"Negative Present Perfect."]]},
+{t:"Words that go together",ins:"Choose the correct answer.",r:"<b>make</b> a mistake / a noise / a call · <b>do</b> homework / the shopping · <b>take</b> a photo / a bus / notes · <b>send</b> an email · <b>catch</b> a cold · <b>give</b> a speech · <b>keep</b> in touch.",q:[
+['c',"Which noun does NOT go with 'make'?",["a mistake","a photo","a noise"],1,"take a photo."],
+['c',"Which noun does NOT go with 'do'?",["homework","the shopping","a noise"],2,"make a noise."],
+['c',"Which noun does NOT go with 'take'?",["a bus","notes","a mistake"],2,"make a mistake."],
+['c',"Please ___ in touch after the course.",["keep","make","do"],0,"keep in touch."],
+['c',"The President ___ a speech yesterday.",["did","gave","made"],1,"give a speech."],
+['c',"I ___ a cold last week.",["took","caught","did"],1,"catch a cold."],
+['c',"Can you ___ me a text message?",["send","do","keep"],0,"send a text."],
+['c',"I'd like to ___ a complaint.",["do","make","take"],1,"make a complaint."],
+['c',"Who usually ___ the housework?",["makes","does","takes"],1,"do the housework."],
+['c',"Students should ___ notes in class.",["make","do","take"],2,"take notes."]]},
+{t:"Passive with modals, going to and by",ins:"Choose the correct answer.",r:"After <b>will, can, must, should, going to</b> → <b>be + past participle</b>. Use <b>by</b> only when the doer is important. Never <i>by people / by someone</i>.",q:[
+['c',"Smoking should ___ in all restaurants.",["be banned","banned","being banned","to ban"],0,"modal + be + past participle."],
+['c',"The old house is going to ___ next month.",["be sold","sold","selling","been sold"],0,"going to + be + past participle."],
+['c',"This work must ___ before Friday.",["be finished","finished","finishing","to be finish"],0,"must + be + past participle."],
+['c',"Penicillin was discovered ___ Alexander Fleming.",["by","from","with","of"],0,"The doer is important → by."],
+['c',"Which sentence is better?",["Arabic is spoken in Mauritania by people.","Arabic is spoken in Mauritania."],1,"Don't add 'by people'."],
+['c',"The new bridge can ___ from my window.",["be seen","see","seen","be saw"],0,"can + be + past participle."],
+['c',"'Hamlet' was written ___ Shakespeare.",["by","for","from","of"],0,"Doer → by."],
+['c',"The results will ___ tomorrow.",["be announced","announced","announce","being announced"],0,"will + be + p.p."]]}
+]},
+11:{t:"Life's what you make it!",d:"Present Perfect Continuous · Simple or Continuous · for / since · been / gone · tense review",sets:[
+{t:"Present Perfect Continuous: form",ins:"Choose the Present Perfect Continuous.",r:"<b>have / has + been + verb-ing</b>. Question: How long <b>have</b> you <b>been</b> waiting?",q:[
+['c',"I ___ (wait) for you for an hour!",["have been waiting","am waiting","have been wait","was waiting"],0,"have + been + waiting."],
+['c',"It ___ (rain) since this morning.",["has been raining","is raining","rains","has been rain"],0,"it → has."],
+['c',"How long ___ (you / learn) English?",["have you been learning","are you learning","did you learn","have you learning"],0,"Question form."],
+['c',"She's tired because she ___ (work) all day.",["has been working","is working","has working","worked"],0,"Activity with a result."],
+['c',"Your eyes are red. ___ (you / cry)?",["have you been crying","has you been crying","do you been crying","are you been crying"],0,"Question."],
+['c',"We ___ (live) here since 2020.",["have been living","are living","lived","have been live"],0,"since + activity."],
+['c',"He ___ (not / sleep) well recently.",["has not been sleeping","isn't sleeping","hasn't been sleep","didn't been sleeping"],0,"Negative."],
+['c',"My hands are dirty because I ___ (fix) my bike.",["have been fixing","have been fix","am been fixing","has been fixing"],0,"Visible result."]]},
+{t:"Simple or Continuous?",ins:"Choose Present Perfect Simple or Continuous.",r:"<b>Simple</b>: result, how many, state verbs (know, like, have), short actions (lose, break). <b>Continuous</b>: activity, how long.",q:[
+['c',"I ___ three books this month.",["have read","have been reading"],0,"A number → Simple."],
+['c',"I ___ all morning. I'm tired.",["have studied","have been studying"],1,"Activity + how long."],
+['c',"We ___ each other since school.",["have known","have been knowing"],0,"know = state verb."],
+['c',"He ___ his keys. He can't get in.",["has lost","has been losing"],0,"Short action / result."],
+['c',"She ___ emails all afternoon.",["has written","has been writing"],1,"Activity for a period."],
+['c',"She ___ twenty emails.",["has written","has been writing"],0,"A number → Simple."],
+['c',"I ___ this car since 2019.",["have had","have been having"],0,"have = own → state verb."],
+['c',"I ___ the kitchen. It's finished — come and see!",["have painted","have been painting"],0,"Finished result."],
+['c',"I ___ the kitchen. That's why I'm covered in paint.",["have painted","have been painting"],1,"The activity explains the paint."],
+['c',"How many cups of tea ___ today?",["have you had","have you been having"],0,"How many → Simple."]]},
+{t:"for or since",ins:"Choose for or since.",r:"<b>for</b> + a period (two years, ages). <b>since</b> + a starting point (2015, Monday, I was a child).",q:[
+['c',"I've known her ___ we were children.",["since","for"],0,"Starting point."],
+['c',"They've been married ___ thirty years.",["for","since"],0,"A period."],
+['c',"He's been ill ___ Monday.",["since","for"],0,"Starting point."],
+['c',"I haven't seen him ___ ages.",["for","since"],0,"A period."],
+['c',"She's worked here ___ 2019.",["since","for"],0,"A year = starting point."],
+['c',"We've waited ___ an hour!",["for","since"],0,"A period."],
+['c',"It hasn't rained ___ last October.",["since","for"],0,"Starting point."],
+['c',"I've played the guitar ___ I was twelve.",["since","for"],0,"A starting point (clause)."]]},
+{t:"been or gone",ins:"Choose been or gone.",r:"<b>gone</b> = went and is still there. <b>been</b> = went and came back (experience).",q:[
+['c',"'Where's Mum?' — 'She's ___ to the market.'",["been","gone"],1,"She's still there."],
+['c',"I've ___ to Dakar three times.",["been","gone"],0,"Experience — I came back."],
+['c',"Have you ever ___ to Morocco?",["been","gone"],0,"Experience."],
+['c',"My parents aren't here. They've ___ to Atar for a week.",["been","gone"],1,"Still in Atar."],
+['c',"'You look brown!' — 'I've ___ to the beach.'",["been","gone"],0,"Came back."],
+['c',"Ali isn't at his desk. He's ___ home.",["been","gone"],1,"He is at home now."]]},
+{t:"Tense review",ins:"Choose the correct tense (active or passive).",r:"Look at the <b>time words</b>: every day → Present Simple · now → Present Continuous · in 2010 / ago → Past Simple · before another past → Past Perfect · since / for / so far → Present Perfect · next year → will.",q:[
+['c',"Karim ___ (start) playing football when he was six.",["started","has started","had started","was starting"],0,"when he was six → Past Simple."],
+['c',"Since then, he ___ (train) every single day.",["has trained","trains","is training","had trained"],0,"since then → Present Perfect."],
+['c',"Last year a coach ___ (see) him play.",["saw","has seen","had seen","was seeing"],0,"Last year → Past Simple."],
+['c',"He ___ (invite) to an academy in Morocco.",["was invited","invited","has invited","was inviting"],0,"He received the invitation → passive."],
+['c',"So far, he ___ (score) fifteen goals.",["has scored","scored","has been scoring","is scoring"],0,"So far + number → Present Perfect Simple."],
+['c',"At the moment he ___ (prepare) for a tournament.",["is preparing","prepares","has prepared","prepared"],0,"At the moment."],
+['c',"He usually ___ (get) up at 6 a.m.",["gets","is getting","got","has got"],0,"Habit → Present Simple."],
+['c',"Before he joined the academy, he ___ (never / leave) Mauritania.",["had never left","has never left","never leaves","was never leaving"],0,"Earlier past."],
+['c',"He ___ (not / see) his family since January.",["has not seen","didn't see","doesn't see","hadn't seen"],0,"since + negative."],
+['c',"Next year he hopes he ___ (play) for the national team.",["will play","played","has played","had played"],0,"Future hope."]]}
+]},
+12:{t:"Just wondering…",d:"First conditional · second conditional · unless / when / might · prepositions",sets:[
+{t:"First conditional",ins:"Choose the correct first conditional form.",r:"<b>If + Present Simple, will + verb</b>. Never <i>will</i> after <i>if</i>. Facts: If + present, present.",q:[
+['c',"If it ___ (rain) tomorrow, we'll stay at home.",["rains","will rain","rained","would rain"],0,"Present after if."],
+['c',"If you study hard, you ___ (pass).",["will pass","pass","would pass","passed"],0,"will + verb."],
+['c',"If we ___ (not / hurry), we'll miss the bus.",["don't hurry","won't hurry","didn't hurry","not hurry"],0,"Negative present."],
+['c',"She ___ (be) angry if you forget her birthday.",["will be","would be","was","be"],0,"Result → will."],
+['c',"If you heat ice, it ___ (melt).",["melts","melted","would melt","melting"],0,"A fact → present."],
+['c',"I'll call you if I ___ (need) help.",["need","will need","needed","would need"],0,"Present after if."],
+['c',"What ___ (you / do) if you fail?",["will you do","would you do","did you do","you will do"],0,"Question with will."],
+['c',"If she ___ (call), I'll tell her the news.",["calls","will call","called","call"],0,"she → calls."],
+['c',"If we recycle more, there ___ (be) less rubbish.",["will be","would be","was","be"],0,"Result."],
+['c',"If you mix blue and yellow, you ___ (get) green.",["get","got","would get","getting"],0,"A fact → present."]]},
+{t:"Second conditional",ins:"Choose the correct second conditional form.",r:"<b>If + Past Simple, would + verb</b>. Use <b>were</b> for all persons. Advice: <b>If I were you, I'd…</b>",q:[
+['c',"If I ___ (have) more money, I would buy a car.",["had","have","would have","will have"],0,"Past after if."],
+['c',"If I won the lottery, I ___ (travel) around the world.",["would travel","will travel","travel","travelled"],0,"would + verb."],
+['c',"If I ___ (be) you, I'd see a doctor.",["were","am","will be","would be"],0,"If I were you."],
+['c',"What ___ (you / do) if you found a wallet?",["would you do","will you do","do you do","did you do"],0,"Question with would."],
+['c',"If she ___ (live) near the sea, she'd swim every day.",["lived","lives","would live","will live"],0,"Past."],
+['c',"We ___ (not / need) a car if there was a good bus.",["wouldn't need","won't need","don't need","didn't need"],0,"Negative would."],
+['c',"If I ___ (know) his number, I'd call him.",["knew","know","would know","will know"],0,"know → knew."],
+['c',"If dinosaurs lived today, the world ___ (be) dangerous.",["would be","will be","is","was"],0,"Imagined result."],
+['c',"If he ___ (speak) English, he could get the job.",["spoke","speaks","would speak","will speak"],0,"speak → spoke."],
+['c',"If I ___ (not / have) so much work, I'd come with you.",["didn't have","don't have","wouldn't have","won't have"],0,"Negative past."]]},
+{t:"First or second?",ins:"Choose the correct form. Ask: can this really happen?",r:"Possible → <b>If + present, will</b>. Unreal / imagined → <b>If + past, would</b>.",q:[
+['c',"If it ___ sunny tomorrow, we'll go to the beach.",["is","was"],0,"Possible → first."],
+['c',"If I ___ a bird, I'd fly to Africa.",["am","were"],1,"Impossible → second."],
+['c',"If you touch that wire, you ___ an electric shock.",["'ll get","'d get"],0,"Real danger → first."],
+['c',"If I knew the answer, I ___ you. (but I don't)",["'ll tell","'d tell"],1,"Unreal → second."],
+['c',"If animals could talk, what ___ they say?",["will","would"],1,"Imagined → would."],
+['c',"If I see Omar, I ___ him your message.",["'ll give","'d give"],0,"Possible."],
+['c',"If people ___ less, the air would be cleaner.",["drive","drove"],1,"would → past in the if-part."],
+['c',"If you don't water the plants, they ___ .",["die","would die"],0,"Fact / first."],
+['c',"If he spoke English, he ___ get a better job.",["could","can","will"],0,"Second conditional: could = would be able to."],
+['c',"If you get lost, ___ me.",["call","you called","would call"],0,"If + present, imperative."],
+['c',"I don't have a car, so I can't drive to work. → If I ___ a car, I could drive to work.",["had","have","would have"],0,"Make the opposite: If I had…"],
+['c',"Study hard and you'll pass. → If you ___ hard, you'll pass.",["study","studied","will study"],0,"First conditional: If + present."]]},
+{t:"unless, when, might",ins:"Choose the correct answer.",r:"<b>unless</b> = if … not. <b>when</b> = sure, <b>if</b> = maybe. <b>might</b> = maybe (might + verb, no <i>to</i>).",q:[
+['c',"___ you hurry, you'll miss the train.",["If","Unless","When"],1,"Unless = if you don't."],
+['c',"Which sentence is correct?",["Unless you don't study, you'll fail.","Unless you study, you'll fail."],1,"unless is already negative."],
+['c',"___ I get home tonight, I'll have a shower. (I'm sure I'll get home)",["If","When"],1,"Sure → when."],
+['c',"___ I see Ahmed, I'll tell him. (maybe I'll see him)",["If","When"],0,"Maybe → if."],
+['c',"Take an umbrella. It ___ rain.",["might","might to","mights"],0,"might + verb."],
+['c',"I'm not sure, but I ___ go to the party.",["will","might"],1,"Not sure → might."],
+['c',"We ___ win the match. I'm 100% sure!",["will","might"],0,"Sure → will."],
+['c',"If she studies harder, she ___ pass.",["might","would"],0,"Possible result → might."]]},
+{t:"Prepositions",ins:"Choose the missing preposition.",r:"afraid <b>of</b> · proud <b>of</b> · tired <b>of</b> · good <b>at</b> · interested <b>in</b> · depend <b>on</b> · famous <b>for</b> · wait <b>for</b> · married <b>to</b> · belong <b>to</b> · worried <b>about</b> · different <b>from</b>",q:[
+['c',"My little sister is afraid ___ spiders.",["of","from","at","with"],0,"afraid of."],
+['c',"Paris is famous ___ the Eiffel Tower.",["for","of","with","about"],0,"famous for."],
+['c',"It depends ___ the weather.",["on","of","from","at"],0,"depend on."],
+['c',"He's very interested ___ astronomy.",["in","on","at","of"],0,"interested in."],
+['c',"Who does this bag belong ___ ?",["to","of","for","with"],0,"belong to."],
+['c',"I'm worried ___ my exams.",["about","of","at","in"],0,"worried about."],
+['c',"She's very good ___ maths.",["at","in","on","of"],0,"good at."],
+['c',"We waited ___ the bus for an hour.",["for","to","of","at"],0,"wait for."],
+['c',"My parents are proud ___ me.",["of","for","about","with"],0,"proud of."],
+['c',"She's married ___ a doctor.",["to","with","for","of"],0,"married to."],
+['c',"Do you believe ___ ghosts?",["in","on","at","of"],0,"believe in."],
+['c',"My brother is very different ___ me.",["from","of","at","on"],0,"different from."]]},
+{t:"Find the correct sentence",ins:"Only one sentence is correct. Choose it.",r:"Check: no <i>will</i> or <i>would</i> after <i>if</i> · <i>were</i> in 'If I were you' · <i>unless</i> without <i>not</i> · prepositions + <i>-ing</i>.",q:[
+['c',"Choose the correct sentence.",["If it will rain, I'll stay home.","If it rains, I'll stay home."],1,"No will after if."],
+['c',"Choose the correct sentence.",["If I would have time, I would help.","If I had time, I would help."],1,"No would after if."],
+['c',"Choose the correct sentence.",["If I am you, I will go.","If I were you, I would go."],1,"Advice form."],
+['c',"Choose the correct sentence.",["I'm good in maths.","I'm good at maths."],1,"good at."],
+['c',"Choose the correct sentence.",["She's tired of waiting.","She's tired of wait."],0,"Preposition + -ing."],
+['c',"Choose the correct sentence.",["It might to snow.","It might snow."],1,"might + verb."],
+['c',"Choose the correct sentence.",["If you heat ice, it melts.","If you will heat ice, it melts."],0,"Fact: present + present."],
+['c',"Choose the correct sentence.",["What would you do if you lost your passport?","What will you do if you would lose your passport?"],0,"Second conditional."]]}
+]}};
+
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem('gp_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('gp_'+k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>(' '+s+' ').toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/'re/g,' are').replace(/'m/g,' am').replace(/[.!?,]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur={u:9,s:0,items:[],key:''};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sample(u,n){const sets=D[u].sets,tot=total(u);let pick=[];
+ sets.forEach(s=>{const k=Math.max(2,Math.round(n*s.q.length/tot));pick=pick.concat(shuffle(s.q).slice(0,k))});
+ const rest=shuffle(sets.flatMap(s=>s.q).filter(q=>!pick.includes(q)));while(pick.length<n&&rest.length)pick.push(rest.pop());
+ return shuffle(pick).slice(0,n)}
+function unitTest(u){return sample(u,30)}
+function examSet(){return shuffle([9,10,11,12].flatMap(u=>sample(u,13)))}
+function total(u){return D[u].sets.reduce((n,s)=>n+s.q.length,0)}
+
+function ringHTML(done,all,label){const p=all?done/all:0,C=2*Math.PI*34;
+ return `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#ffffff22" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="#4fd19a" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-weight="800" font-size="18">${Math.round(p*100)}%</text></svg><div><b>${done}/${all}</b><span>${label}</span></div>`}
+
+function side(u){
+ const sets=D[u].sets;let ok=0;
+ const rows=sets.map((s,i)=>{const b=store.get(u+'-'+i);if(b!=null)ok+=b;const cls=b==null?'':(b===s.q.length?'g':'m');
+  return `<button data-s="${i}" class="${cur.s===i?'on':''}"><span class="n">${String.fromCharCode(65+i)}</span>${s.t}<span class="s ${cls}">${b==null?s.q.length+' q':b+'/'+s.q.length}</span></button>`}).join('');
+ const tb=store.get(u+'-test');
+ $('#side').innerHTML=`<button data-s="test" class="glow ${cur.s==='test'?'on':''}"><span class="n">★</span>Full unit test<span class="s ${tb==null?'':tb>=24?'g':'m'}">${tb==null?'30 q':tb+'/30'}</span></button><hr>`+rows;
+ $('#ring').innerHTML=ringHTML(ok,total(u),'correct answers in this unit');
+ centerOn();
+}
+function centerOn(){const sd=$('#side'),on=sd.querySelector('.on');if(on&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=on.offsetLeft-sd.offsetLeft-(sd.clientWidth-on.offsetWidth)/2}
+
+function render(title,ins,rule,items,key){
+ cur.items=items;cur.key=key;
+ $('#sheet').innerHTML=`<div class="ws"><h2>${title}</h2><div class="ins">${ins}</div>${rule?`<button class="rule" id="rb">Show the rule</button><div class="rbox" id="rx">${rule}</div>`:''}
+ <ol class="items">${items.map((q,i)=>{
+  if(q[0]==='w')return `<li data-i="${i}" style="--d:${Math.min(i,12)}"><div class="p">${esc(q[1]).replace('___',`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}">`)}</div><div class="fb"></div></li>`;
+  const long=q[2].some(o=>o.length>28);
+  return `<li data-i="${i}" style="--d:${Math.min(i,12)}"><div class="p">${esc(q[1])}</div><div class="ch ${long?'col':''}">${shuffle(q[2].map((o,k)=>[o,k])).map(([o,k],j)=>`<button data-k="${k}"><span class="L">${String.fromCharCode(97+j)}</span> ${esc(o)}</button>`).join('')}</div><div class="fb"></div></li>`}).join('')}</ol>
+ <div class="bar"><button class="btn go" id="chk">Check my answers</button><button class="btn ghost" id="rst">Start again</button><span class="score" id="sc"></span><div class="msg" id="mg"></div></div></div>`;
+}
+
+function check(){
+ let n=0;
+ document.querySelectorAll('ol.items>li').forEach(li=>{
+  const q=cur.items[+li.dataset.i],fb=li.querySelector('.fb');let ok=false,right;
+  if(q[0]==='w'){const v=norm(li.querySelector('input').value);ok=v!==''&&q[2].some(a=>norm(a)===v);right=q[2][0];li.querySelector('input').readOnly=true}
+  else{const sel=li.querySelector('.ch .sel');ok=sel&&+sel.dataset.k===q[3];right=q[2][q[3]];
+   li.querySelectorAll('.ch button').forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')})}
+  li.classList.add(ok?'ok':'no');if(ok)n++;
+  fb.innerHTML=(ok?'<strong>Correct.</strong> ':`<strong>Answer: ${esc(right)}.</strong> `)+esc(q[q[0]==='w'?3:4]);
+ });
+ const all=cur.items.length;
+ const sc=$('#sc');let c0=0;sc.classList.remove('show');void sc.offsetWidth;sc.classList.add('show');
+ const tick=()=>{sc.textContent=c0+' / '+all;if(c0<n){c0++;setTimeout(tick,40)}};tick();
+ if(n/all>=.8&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf=document.createElement('div');cf.className='confetti';
+  const cols=['#ffbe4d','#4fd19a','#6f95ff','#ff7b7b','#b48cff'];
+  cf.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');
+  document.body.appendChild(cf);setTimeout(()=>cf.remove(),3000)}
+ document.querySelector('ol.items>li.no')?.scrollIntoView({behavior:'smooth',block:'center'});
+ $('#mg').textContent=n===all?'Perfect! Move on to the next exercise.':n/all>=.7?'Good work. Read the red explanations, then try again.':'Open the rule above, read the explanations, and start again.';
+ $('#chk').disabled=true;$('#chk').style.opacity=.5;
+ const old=store.get(cur.key);if(old==null||n>old)store.set(cur.key,n);
+ if(cur.u)side(cur.u);
+}
+
+function openSet(u,s){
+ cur.u=u;cur.s=s;
+ if(s==='test')render(`Unit ${u} — full test`,'30 mixed questions that cover every exercise in this unit. A new mix every time you start again.',null,unitTest(u),u+'-test');
+ else{const x=D[u].sets[s];render(`${String.fromCharCode(65+s)}. ${x.t}`,x.ins,x.r,x.q,u+'-'+s)}
+ side(u);
+}
+function openExam(){
+ cur.u=0;cur.s='exam';
+ $('#hk').textContent='Final exam';$('#ht').textContent='Units 9–12 mixed test';$('#hp').textContent='52 questions: 13 from each unit, covering every grammar point. Every time you start again you get a new mix.';
+ const b=store.get('exam');$('#ring').innerHTML=ringHTML(b||0,52,'your best score');
+ $('#side').innerHTML=[9,10,11,12].map(u=>`<button data-go="${u}"><span class="n">${u}</span>Practise Unit ${u}<span class="s">${total(u)} q</span></button>`).join('');
+ render('Final exam — Units 9 to 12','Answer all 52 questions, then press “Check my answers”.',null,examSet(),'exam');
+}
+function route(){
+ const h=location.hash.slice(1)||'u9';
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ {const t=$('#tabs'),o=t.querySelector('.on');if(o){const L=o.offsetLeft-t.offsetLeft,Rr=L+o.offsetWidth;if(L<t.scrollLeft)t.scrollLeft=L-6;else if(Rr>t.scrollLeft+t.clientWidth)t.scrollLeft=Rr-t.clientWidth+6}}
+ if(h==='exam'){openExam();return}
+ const u=+h.replace('u','')||9,d=D[u]||D[9];
+ $('#hk').textContent='Unit '+u+' · '+total(u)+' questions';$('#ht').textContent=d.t;$('#hp').textContent=d.d+'. The full unit test opens first. Every question is multiple choice. Pick an exercise, answer every question, then check.';
+ openSet(u,'test');
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('#side button[data-s]');if(s){openSet(cur.u,s.dataset.s==='test'?'test':+s.dataset.s);$('#sheet').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const g=e.target.closest('#side button[data-go]');if(g){location.hash='u'+g.dataset.go;return}
+ const c=e.target.closest('.ch button');if(c&&!c.disabled){c.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));c.classList.add('sel');return}
+ if(e.target.id==='chk'){check();return}
+ if(e.target.id==='rst'){cur.s==='exam'?openExam():openSet(cur.u,cur.s);return}
+ if(e.target.id==='rb'){$('#rx').classList.toggle('show');e.target.textContent=$('#rx').classList.contains('show')?'Hide the rule':'Show the rule'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('ol.items input')){const ins=[...document.querySelectorAll('ol.items input')],i=ins.indexOf(e.target);if(ins[i+1])ins[i+1].focus();else $('#chk').focus()}});
+const topEl=document.querySelector('.top'),setTh=()=>document.documentElement.style.setProperty('--th',topEl.offsetHeight+'px');
+const thObs=new ResizeObserver(setTh);thObs.observe(topEl);setTh();
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+}
+</script>
+</body>
+</html>
